@@ -1,0 +1,61 @@
+{
+  "project_name": "Template Project - Update with your project name",
+  "description": "Template requirements file for agentic AI to generate orchestrations",
+  "orchestrations": [
+    {
+      "name": "orchestration-name",
+      "description": "What this orchestration does",
+      "inputs": [
+        {
+          "name": "required_param",
+          "type": "string",
+          "description": "Description of parameter",
+          "required": true
+        },
+        {
+          "name": "optional_param",
+          "type": "string",
+          "description": "Description of optional parameter",
+          "default": "default_value"
+        }
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "name": "activity_name_activity",
+      "description": "What this activity does",
+      "inputs": [
+        {
+          "name": "input1",
+          "type": "string",
+          "description": "First input"
+        },
+        {
+          "name": "input2",
+          "type": "string",
+          "description": "Second input",
+          "default": "default"
+        }
+      ],
+      "outputs": {
+        "field1": "string - Description of output field",
+        "field2": "object - Description of nested field"
+      }
+    },
+    {
+      "name": "another_activity_activity",
+      "description": "Second activity in workflow",
+      "inputs": [
+        {
+          "name": "result_from_previous",
+          "type": "string",
+          "description": "Output from previous activity"
+        }
+      ],
+      "outputs": {
+        "final_result": "string - Final output"
+      }
+    }
+  ]
+}

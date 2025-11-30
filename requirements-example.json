@@ -1,0 +1,90 @@
+{
+  "project_name": "AI Content Generator",
+  "description": "Orchestrated content generation pipeline with draft and improvement stages",
+  "orchestrations": [
+    {
+      "name": "content-generator",
+      "description": "Two-stage content generation workflow",
+      "inputs": [
+        {
+          "name": "topic",
+          "type": "string",
+          "description": "The topic to generate content about",
+          "required": true
+        },
+        {
+          "name": "tone",
+          "type": "string",
+          "description": "Tone of the content",
+          "default": "neutral"
+        },
+        {
+          "name": "audience",
+          "type": "string",
+          "description": "Target audience",
+          "default": "general"
+        }
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "name": "generate_draft_activity",
+      "description": "Generate initial markdown draft for a topic",
+      "inputs": [
+        {
+          "name": "topic",
+          "type": "string",
+          "description": "The topic to generate a draft about"
+        },
+        {
+          "name": "tone",
+          "type": "string",
+          "description": "Content tone",
+          "default": "neutral"
+        },
+        {
+          "name": "audience",
+          "type": "string",
+          "description": "Target audience",
+          "default": "general"
+        }
+      ],
+      "outputs": {
+        "markdown": "string - The generated markdown content"
+      }
+    },
+    {
+      "name": "improve_draft_activity",
+      "description": "Enhance and refine the draft with professional structure",
+      "inputs": [
+        {
+          "name": "draft_markdown",
+          "type": "string",
+          "description": "The original draft content"
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "description": "The topic being improved"
+        },
+        {
+          "name": "tone",
+          "type": "string",
+          "description": "Content tone",
+          "default": "neutral"
+        },
+        {
+          "name": "audience",
+          "type": "string",
+          "description": "Target audience",
+          "default": "general"
+        }
+      ],
+      "outputs": {
+        "markdown": "string - Enhanced markdown with professional structure",
+        "summary": "string - Professional summary of the content"
+      }
+    }
+  ]
+}
